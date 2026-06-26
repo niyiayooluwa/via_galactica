@@ -1,0 +1,327 @@
+[
+  {
+    "id": "food",
+    "name": "Food",
+    "basePrice": 100,
+    "volatility": 0.3,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "legal",
+      "ascetic": "legal",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "water",
+    "name": "Water",
+    "basePrice": 60,
+    "volatility": 0.2,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "legal",
+      "ascetic": "legal",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "medicine",
+    "name": "Medicine",
+    "basePrice": 250,
+    "volatility": 0.4,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "legal",
+      "ascetic": "legal",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "ore",
+    "name": "Ore",
+    "basePrice": 80,
+    "volatility": 0.2,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "legal",
+      "ascetic": "legal",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "metals",
+    "name": "Metals",
+    "basePrice": 150,
+    "volatility": 0.25,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "legal",
+      "ascetic": "legal",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "chemicals",
+    "name": "Chemicals",
+    "basePrice": 400,
+    "volatility": 0.4,
+    "legalStatus": {
+      "democratic": "restricted",
+      "corporate": "legal",
+      "ascetic": "legal",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "fuel",
+    "name": "Fuel",
+    "basePrice": 200,
+    "volatility": 0.35,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "legal",
+      "ascetic": "restricted",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "processed_food",
+    "name": "Processed Food",
+    "basePrice": 180,
+    "volatility": 0.3,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "legal",
+      "ascetic": "restricted",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "ship_parts",
+    "name": "Ship Parts",
+    "basePrice": 1200,
+    "volatility": 0.4,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "legal",
+      "ascetic": "legal",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "microchips",
+    "name": "Microchips",
+    "basePrice": 1800,
+    "volatility": 0.5,
+    "legalStatus": {
+      "democratic": "restricted",
+      "corporate": "legal",
+      "ascetic": "legal",
+      "fascist": "restricted",
+      "anarchy": "illegal"
+    }
+  },
+  {
+    "id": "data",
+    "name": "Data",
+    "basePrice": 1200,
+    "volatility": 0.7,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "restricted",
+      "ascetic": "legal",
+      "fascist": "restricted",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "research_data",
+    "name": "Research Data",
+    "basePrice": 3000,
+    "volatility": 0.6,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "restricted",
+      "ascetic": "legal",
+      "fascist": "restricted",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "weapons",
+    "name": "Weapons",
+    "basePrice": 500,
+    "volatility": 0.6,
+    "legalStatus": {
+      "democratic": "restricted",
+      "corporate": "legal",
+      "ascetic": "illegal",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "explosives",
+    "name": "Explosives",
+    "basePrice": 700,
+    "volatility": 0.6,
+    "legalStatus": {
+      "democratic": "illegal",
+      "corporate": "restricted",
+      "ascetic": "illegal",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "combat_drugs",
+    "name": "Combat Drugs",
+    "basePrice": 2500,
+    "volatility": 0.8,
+    "legalStatus": {
+      "democratic": "illegal",
+      "corporate": "illegal",
+      "ascetic": "illegal",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "luxury_goods",
+    "name": "Luxury Goods",
+    "basePrice": 800,
+    "volatility": 0.5,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "legal",
+      "ascetic": "illegal",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "art_works",
+    "name": "Art Works",
+    "basePrice": 4000,
+    "volatility": 0.7,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "legal",
+      "ascetic": "illegal",
+      "fascist": "restricted",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "religious_texts",
+    "name": "Religious Texts",
+    "basePrice": 500,
+    "volatility": 0.2,
+    "legalStatus": {
+      "democratic": "legal",
+      "corporate": "legal",
+      "ascetic": "legal",
+      "fascist": "restricted",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "artifacts",
+    "name": "Artifacts",
+    "basePrice": 2500,
+    "volatility": 0.7,
+    "legalStatus": {
+      "democratic": "restricted",
+      "corporate": "legal",
+      "ascetic": "restricted",
+      "fascist": "legal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "alien_artifacts",
+    "name": "Alien Artifacts",
+    "basePrice": 10000,
+    "volatility": 0.9,
+    "legalStatus": {
+      "democratic": "restricted",
+      "corporate": "illegal",
+      "ascetic": "restricted",
+      "fascist": "illegal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "void_crystals",
+    "name": "Void Crystals",
+    "basePrice": 8000,
+    "volatility": 0.8,
+    "legalStatus": {
+      "democratic": "restricted",
+      "corporate": "legal",
+      "ascetic": "legal",
+      "fascist": "restricted",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "narcotics",
+    "name": "Narcotics",
+    "basePrice": 1500,
+    "volatility": 0.9,
+    "legalStatus": {
+      "democratic": "illegal",
+      "corporate": "illegal",
+      "ascetic": "illegal",
+      "fascist": "illegal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "contraband",
+    "name": "Contraband",
+    "basePrice": 2000,
+    "volatility": 0.8,
+    "legalStatus": {
+      "democratic": "illegal",
+      "corporate": "illegal",
+      "ascetic": "illegal",
+      "fascist": "illegal",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "slaves",
+    "name": "Slaves",
+    "basePrice": 3000,
+    "volatility": 0.9,
+    "legalStatus": {
+      "democratic": "illegal",
+      "corporate": "illegal",
+      "ascetic": "illegal",
+      "fascist": "restricted",
+      "anarchy": "legal"
+    }
+  },
+  {
+    "id": "bioweapons",
+    "name": "Bioweapons",
+    "basePrice": 5000,
+    "volatility": 1.0,
+    "legalStatus": {
+      "democratic": "illegal",
+      "corporate": "illegal",
+      "ascetic": "illegal",
+      "fascist": "restricted",
+      "anarchy": "legal"
+    }
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "shuttle",
+    "name": "Shuttle",
+    "cargoCapacity": 20,
+    "fuelCapacity": 40.0,
+    "maxHull": 50,
+    "price": 5000,
+    "availableUpgrades": ["cargo_expansion_small", "shield_basic", "laser_basic"]
+  },
+  {
+    "id": "trader_mk1",
+    "name": "Trader Mk1",
+    "cargoCapacity": 80,
+    "fuelCapacity": 60.0,
+    "maxHull": 80,
+    "price": 30000,
+    "availableUpgrades": ["cargo_expansion_small", "cargo_expansion_large", "shield_basic", "shield_intermediate", "laser_basic"]
+  },
+  {
+    "id": "trader_mk2",
+    "name": "Trader Mk2",
+    "cargoCapacity": 150,
+    "fuelCapacity": 80.0,
+    "maxHull": 100,
+    "price": 75000,
+    "availableUpgrades": ["cargo_expansion_large", "shield_intermediate", "shield_advanced", "laser_basic", "laser_advanced"]
+  },
+  {
+    "id": "freighter",
+    "name": "Freighter",
+    "cargoCapacity": 300,
+    "fuelCapacity": 100.0,
+    "maxHull": 150,
+    "price": 200000,
+    "availableUpgrades": ["shield_advanced", "shield_military", "laser_advanced", "missile_basic"]
+  },
+  {
+    "id": "interceptor",
+    "name": "Interceptor",
+    "cargoCapacity": 25,
+    "fuelCapacity": 120.0,
+    "maxHull": 200,
+    "price": 150000,
+    "availableUpgrades": ["shield_military", "laser_advanced", "laser_self_targeting", "missile_basic", "missile_advanced"]
+  }
+]

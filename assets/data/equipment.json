@@ -1,0 +1,282 @@
+[
+  {
+    "id": "laser_basic",
+    "name": "Basic Laser",
+    "size": 2,
+    "price": 1000,
+    "category": "weapon",
+    "effectType": "weapon_power",
+    "effectValue": 10.0,
+    "description": "A standard laser weapon. Reliable and cheap."
+  },
+  {
+    "id": "laser_advanced",
+    "name": "Advanced Laser",
+    "size": 3,
+    "price": 4000,
+    "category": "weapon",
+    "effectType": "weapon_power",
+    "effectValue": 25.0,
+    "description": "A high-powered laser. More effective against shielded ships."
+  },
+  {
+    "id": "laser_self_targeting_basic",
+    "name": "Basic Self-Targeting Laser",
+    "size": 3,
+    "price": 6000,
+    "category": "weapon",
+    "effectType": "weapon_power",
+    "effectValue": 20.0,
+    "description": "Locks onto targets automatically. Basic variant."
+  },
+  {
+    "id": "laser_self_targeting_advanced",
+    "name": "Advanced Self-Targeting Laser",
+    "size": 4,
+    "price": 10000,
+    "category": "weapon",
+    "effectType": "weapon_power",
+    "effectValue": 35.0,
+    "description": "Locks onto targets automatically. Advanced variant."
+  },
+  {
+    "id": "missile_basic",
+    "name": "Missile",
+    "size": 1,
+    "price": 500,
+    "category": "weapon",
+    "effectType": "weapon_power",
+    "effectValue": 40.0,
+    "description": "Single-use. High damage on impact."
+  },
+  {
+    "id": "missile_advanced",
+    "name": "Advanced Missile",
+    "size": 1,
+    "price": 1200,
+    "category": "weapon",
+    "effectType": "weapon_power",
+    "effectValue": 70.0,
+    "description": "Single-use. Devastating damage."
+  },
+  {
+    "id": "shield_basic",
+    "name": "Basic Shield",
+    "size": 2,
+    "price": 2000,
+    "category": "shield",
+    "effectType": "damage_reduction",
+    "effectValue": 0.15,
+    "description": "Reduces incoming damage by 15%."
+  },
+  {
+    "id": "shield_intermediate",
+    "name": "Intermediate Shield",
+    "size": 3,
+    "price": 6000,
+    "category": "shield",
+    "effectType": "damage_reduction",
+    "effectValue": 0.30,
+    "description": "Reduces incoming damage by 30%."
+  },
+  {
+    "id": "shield_advanced",
+    "name": "Advanced Shield",
+    "size": 4,
+    "price": 15000,
+    "category": "shield",
+    "effectType": "damage_reduction",
+    "effectValue": 0.50,
+    "description": "Reduces incoming damage by 50%."
+  },
+  {
+    "id": "shield_military",
+    "name": "Military Shield",
+    "size": 5,
+    "price": 40000,
+    "category": "shield",
+    "effectType": "damage_reduction",
+    "effectValue": 0.70,
+    "description": "Military-grade shield. Reduces incoming damage by 70%."
+  },
+  {
+    "id": "shield_storm",
+    "name": "Storm Shield",
+    "size": 2,
+    "price": 5000,
+    "category": "shield",
+    "effectType": "storm_reduction",
+    "effectValue": 0.80,
+    "description": "Specifically designed to reduce electric storm damage by 80%."
+  },
+  {
+    "id": "ion_drive",
+    "name": "Ion Drive",
+    "size": 3,
+    "price": 3000,
+    "category": "propulsion",
+    "effectType": "fuel_efficiency",
+    "effectValue": 1.0,
+    "description": "Standard ship engine. Required for travel."
+  },
+  {
+    "id": "ion_drive_advanced",
+    "name": "Advanced Ion Drive",
+    "size": 4,
+    "price": 10000,
+    "category": "propulsion",
+    "effectType": "fuel_efficiency",
+    "effectValue": 1.4,
+    "description": "Covers more distance per unit of fuel."
+  },
+  {
+    "id": "fuel_tank_small",
+    "name": "Small Fuel Tank",
+    "size": 2,
+    "price": 800,
+    "category": "propulsion",
+    "effectType": "fuel_capacity",
+    "effectValue": 20.0,
+    "description": "Adds 20 units of fuel capacity."
+  },
+  {
+    "id": "fuel_tank_large",
+    "name": "Large Fuel Tank",
+    "size": 5,
+    "price": 2500,
+    "category": "propulsion",
+    "effectType": "fuel_capacity",
+    "effectValue": 60.0,
+    "description": "Adds 60 units of fuel capacity."
+  },
+  {
+    "id": "cargo_expansion_small",
+    "name": "Cargo Expansion (Small)",
+    "size": 0,
+    "price": 1500,
+    "category": "shipAccessory",
+    "effectType": "cargo_capacity",
+    "effectValue": 10.0,
+    "description": "Adds 10 hold spaces via compression technology."
+  },
+  {
+    "id": "cargo_expansion_large",
+    "name": "Cargo Expansion (Large)",
+    "size": 0,
+    "price": 5000,
+    "category": "shipAccessory",
+    "effectType": "cargo_capacity",
+    "effectValue": 30.0,
+    "description": "Adds 30 hold spaces via compression technology."
+  },
+  {
+    "id": "star_gate_computer",
+    "name": "Star Gate Computer",
+    "size": 1,
+    "price": 8000,
+    "category": "shipAccessory",
+    "effectType": "unlock_stargates",
+    "effectValue": 1.0,
+    "description": "Required to use Star Gates for long-distance travel."
+  },
+  {
+    "id": "star_gate_crasher",
+    "name": "Star Gate Crasher",
+    "size": 1,
+    "price": 15000,
+    "category": "shipAccessory",
+    "effectType": "unlock_stargates_illegal",
+    "effectValue": 1.0,
+    "description": "Illegal variant. Allows Star Gate use regardless of police record."
+  },
+  {
+    "id": "trade_assistant",
+    "name": "Trade Assistant",
+    "size": 1,
+    "price": 3000,
+    "category": "shipAccessory",
+    "effectType": "skill_negotiator",
+    "effectValue": 2.0,
+    "description": "AI trading assistant. Adds 2 points to negotiator skill."
+  },
+  {
+    "id": "nav_computer",
+    "name": "Navigation Computer",
+    "size": 1,
+    "price": 4000,
+    "category": "shipAccessory",
+    "effectType": "skill_pilot",
+    "effectValue": 2.0,
+    "description": "Advanced nav system. Adds 2 points to pilot skill."
+  },
+  {
+    "id": "weapons_targeting",
+    "name": "Weapons Targeting System",
+    "size": 1,
+    "price": 3500,
+    "category": "shipAccessory",
+    "effectType": "skill_warrior",
+    "effectValue": 2.0,
+    "description": "Targeting computer. Adds 2 points to warrior skill."
+  },
+  {
+    "id": "repair_droid",
+    "name": "Repair Droid",
+    "size": 2,
+    "price": 5000,
+    "category": "shipAccessory",
+    "effectType": "skill_technician",
+    "effectValue": 2.0,
+    "description": "Autonomous repair unit. Adds 2 points to technician skill."
+  },
+  {
+    "id": "cloaked_system_finder",
+    "name": "Cloaked System Finder",
+    "size": 1,
+    "price": 12000,
+    "category": "shipAccessory",
+    "effectType": "reveal_cloaked",
+    "effectValue": 1.0,
+    "description": "Reveals cloaked systems within range."
+  },
+  {
+    "id": "auto_repair",
+    "name": "Auto-Repair System",
+    "size": 2,
+    "price": 8000,
+    "category": "shipAccessory",
+    "effectType": "hull_regen",
+    "effectValue": 2.0,
+    "description": "Slowly repairs hull damage during travel. 2 hull points per day."
+  },
+  {
+    "id": "bond_small",
+    "name": "Fixed Value Bond (Small)",
+    "size": 1,
+    "price": 5000,
+    "category": "secureMoney",
+    "effectType": "secure_credits",
+    "effectValue": 5000.0,
+    "description": "Holds 5,000 credits in a tamper-proof bond. Protected from robbery."
+  },
+  {
+    "id": "bond_medium",
+    "name": "Fixed Value Bond (Medium)",
+    "size": 1,
+    "price": 20000,
+    "category": "secureMoney",
+    "effectType": "secure_credits",
+    "effectValue": 20000.0,
+    "description": "Holds 20,000 credits in a tamper-proof bond. Protected from robbery."
+  },
+  {
+    "id": "bond_large",
+    "name": "Fixed Value Bond (Large)",
+    "size": 1,
+    "price": 100000,
+    "category": "secureMoney",
+    "effectType": "secure_credits",
+    "effectValue": 100000.0,
+    "description": "Holds 100,000 credits in a tamper-proof bond. Protected from robbery."
+  }
+]
