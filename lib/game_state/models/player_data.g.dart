@@ -6,25 +6,27 @@ part of 'player_data.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PlayerData _$PlayerDataFromJson(Map<String, dynamic> json) => _PlayerData(
-  credits: (json['credits'] as num).toInt(),
-  shipId: json['shipId'] as String,
-  currentSystemId: json['currentSystemId'] as String,
-  cargoHold: Map<String, int>.from(json['cargoHold'] as Map),
-  skills: (json['skills'] as Map<String, dynamic>).map(
-    (k, e) => MapEntry($enumDecode(_$SkillTypeEnumMap, k), (e as num).toInt()),
-  ),
-  policeRecords: (json['policeRecords'] as Map<String, dynamic>).map(
-    (k, e) => MapEntry(k, $enumDecode(_$PoliceRecordEnumMap, e)),
-  ),
-  warehouseHolds: (json['warehouseHolds'] as Map<String, dynamic>).map(
-    (k, e) => MapEntry(k, Map<String, int>.from(e as Map)),
-  ),
-  startingCredits: (json['startingCredits'] as num).toInt(),
-);
+_$PlayerDataImpl _$$PlayerDataImplFromJson(Map<String, dynamic> json) =>
+    _$PlayerDataImpl(
+      credits: (json['credits'] as num).toInt(),
+      shipId: json['shipId'] as String,
+      currentSystemId: json['currentSystemId'] as String,
+      cargoHold: Map<String, int>.from(json['cargoHold'] as Map),
+      skills: (json['skills'] as Map<String, dynamic>).map(
+        (k, e) =>
+            MapEntry($enumDecode(_$SkillTypeEnumMap, k), (e as num).toInt()),
+      ),
+      policeRecords: (json['policeRecords'] as Map<String, dynamic>).map(
+        (k, e) => MapEntry(k, $enumDecode(_$PoliceRecordEnumMap, e)),
+      ),
+      warehouseHolds: (json['warehouseHolds'] as Map<String, dynamic>).map(
+        (k, e) => MapEntry(k, Map<String, int>.from(e as Map)),
+      ),
+      startingCredits: (json['startingCredits'] as num).toInt(),
+    );
 
-Map<String, dynamic> _$PlayerDataToJson(
-  _PlayerData instance,
+Map<String, dynamic> _$$PlayerDataImplToJson(
+  _$PlayerDataImpl instance,
 ) => <String, dynamic>{
   'credits': instance.credits,
   'shipId': instance.shipId,

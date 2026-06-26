@@ -6,21 +6,26 @@ part of 'game_state.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_GameState _$GameStateFromJson(Map<String, dynamic> json) => _GameState(
-  player: PlayerData.fromJson(json['player'] as Map<String, dynamic>),
-  ship: ShipData.fromJson(json['ship'] as Map<String, dynamic>),
-  worldTime: (json['worldTime'] as num).toInt(),
-  systems: (json['systems'] as Map<String, dynamic>).map(
-    (k, e) => MapEntry(k, SystemData.fromJson(e as Map<String, dynamic>)),
-  ),
-  alliances: (json['alliances'] as Map<String, dynamic>).map(
-    (k, e) => MapEntry(k, AllianceData.fromJson(e as Map<String, dynamic>)),
-  ),
-  difficulty: $enumDecode(_$DifficultyEnumMap, json['difficulty']),
-  gameSeed: (json['gameSeed'] as num).toInt(),
-);
+_$GameStateImpl _$$GameStateImplFromJson(Map<String, dynamic> json) =>
+    _$GameStateImpl(
+      player: PlayerData.fromJson(json['player'] as Map<String, dynamic>),
+      ship: ShipData.fromJson(json['ship'] as Map<String, dynamic>),
+      worldTime: (json['worldTime'] as num).toInt(),
+      systems: (json['systems'] as Map<String, dynamic>).map(
+        (k, e) => MapEntry(k, SystemData.fromJson(e as Map<String, dynamic>)),
+      ),
+      alliances: (json['alliances'] as Map<String, dynamic>).map(
+        (k, e) => MapEntry(k, AllianceData.fromJson(e as Map<String, dynamic>)),
+      ),
+      difficulty: $enumDecode(_$DifficultyEnumMap, json['difficulty']),
+      gameSeed: (json['gameSeed'] as num).toInt(),
+      messages:
+          (json['messages'] as List<dynamic>)
+              .map((e) => GameMessage.fromJson(e as Map<String, dynamic>))
+              .toList(),
+    );
 
-Map<String, dynamic> _$GameStateToJson(_GameState instance) =>
+Map<String, dynamic> _$$GameStateImplToJson(_$GameStateImpl instance) =>
     <String, dynamic>{
       'player': instance.player,
       'ship': instance.ship,
@@ -29,6 +34,7 @@ Map<String, dynamic> _$GameStateToJson(_GameState instance) =>
       'alliances': instance.alliances,
       'difficulty': _$DifficultyEnumMap[instance.difficulty]!,
       'gameSeed': instance.gameSeed,
+      'messages': instance.messages,
     };
 
 const _$DifficultyEnumMap = {

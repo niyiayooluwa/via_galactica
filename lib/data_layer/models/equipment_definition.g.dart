@@ -6,20 +6,21 @@ part of 'equipment_definition.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_EquipmentDefinition _$EquipmentDefinitionFromJson(Map<String, dynamic> json) =>
-    _EquipmentDefinition(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      size: (json['size'] as num).toInt(),
-      price: (json['price'] as num).toInt(),
-      category: $enumDecode(_$EquipmentCategoryEnumMap, json['category']),
-      effectType: json['effectType'] as String,
-      effectValue: (json['effectValue'] as num).toDouble(),
-      description: json['description'] as String,
-    );
+_$EquipmentDefinitionImpl _$$EquipmentDefinitionImplFromJson(
+  Map<String, dynamic> json,
+) => _$EquipmentDefinitionImpl(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  size: (json['size'] as num).toInt(),
+  price: (json['price'] as num).toInt(),
+  category: $enumDecode(_$EquipmentCategoryEnumMap, json['category']),
+  effectType: json['effectType'] as String,
+  effectValue: (json['effectValue'] as num).toDouble(),
+  description: json['description'] as String,
+);
 
-Map<String, dynamic> _$EquipmentDefinitionToJson(
-  _EquipmentDefinition instance,
+Map<String, dynamic> _$$EquipmentDefinitionImplToJson(
+  _$EquipmentDefinitionImpl instance,
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,

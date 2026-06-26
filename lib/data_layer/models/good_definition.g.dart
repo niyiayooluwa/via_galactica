@@ -6,8 +6,8 @@ part of 'good_definition.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_GoodDefinition _$GoodDefinitionFromJson(Map<String, dynamic> json) =>
-    _GoodDefinition(
+_$GoodDefinitionImpl _$$GoodDefinitionImplFromJson(Map<String, dynamic> json) =>
+    _$GoodDefinitionImpl(
       id: json['id'] as String,
       name: json['name'] as String,
       basePrice: (json['basePrice'] as num).toInt(),
@@ -17,16 +17,17 @@ _GoodDefinition _$GoodDefinitionFromJson(Map<String, dynamic> json) =>
       ),
     );
 
-Map<String, dynamic> _$GoodDefinitionToJson(_GoodDefinition instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'basePrice': instance.basePrice,
-      'volatility': instance.volatility,
-      'legalStatus': instance.legalStatus.map(
-        (k, e) => MapEntry(k, _$GoodLegalStatusEnumMap[e]!),
-      ),
-    };
+Map<String, dynamic> _$$GoodDefinitionImplToJson(
+  _$GoodDefinitionImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'basePrice': instance.basePrice,
+  'volatility': instance.volatility,
+  'legalStatus': instance.legalStatus.map(
+    (k, e) => MapEntry(k, _$GoodLegalStatusEnumMap[e]!),
+  ),
+};
 
 const _$GoodLegalStatusEnumMap = {
   GoodLegalStatus.legal: 'legal',

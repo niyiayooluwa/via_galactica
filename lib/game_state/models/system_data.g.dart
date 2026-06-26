@@ -6,7 +6,9 @@ part of 'system_data.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_SystemData _$SystemDataFromJson(Map<String, dynamic> json) => _SystemData(
+_$SystemDataImpl _$$SystemDataImplFromJson(
+  Map<String, dynamic> json,
+) => _$SystemDataImpl(
   id: json['id'] as String,
   name: json['name'] as String,
   x: (json['x'] as num).toDouble(),
@@ -22,14 +24,13 @@ _SystemData _$SystemDataFromJson(Map<String, dynamic> json) => _SystemData(
   supplyMap: (json['supplyMap'] as Map<String, dynamic>).map(
     (k, e) => MapEntry(k, (e as num).toDouble()),
   ),
-  neighbourIds: (json['neighbourIds'] as List<dynamic>)
-      .map((e) => e as String)
-      .toList(),
+  neighbourIds:
+      (json['neighbourIds'] as List<dynamic>).map((e) => e as String).toList(),
   allianceId: json['allianceId'] as String?,
   lastVisited: (json['lastVisited'] as num?)?.toInt(),
 );
 
-Map<String, dynamic> _$SystemDataToJson(_SystemData instance) =>
+Map<String, dynamic> _$$SystemDataImplToJson(_$SystemDataImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,

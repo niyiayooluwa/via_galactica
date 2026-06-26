@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:via_galactica/game_state/models/game_message.dart';
 import 'player_data.dart';
 import 'ship_data.dart';
 import 'system_data.dart';
@@ -18,6 +19,7 @@ abstract class GameState with _$GameState {
     required Map<String, AllianceData> alliances,
     required Difficulty difficulty,
     required int gameSeed,
+    required List<GameMessage> messages,
   }) = _GameState;
 
   factory GameState.fromJson(Map<String, dynamic> json) =>
