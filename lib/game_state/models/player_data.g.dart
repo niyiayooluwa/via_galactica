@@ -14,7 +14,9 @@ _PlayerData _$PlayerDataFromJson(Map<String, dynamic> json) => _PlayerData(
   skills: (json['skills'] as Map<String, dynamic>).map(
     (k, e) => MapEntry($enumDecode(_$SkillTypeEnumMap, k), (e as num).toInt()),
   ),
-  policeRecord: $enumDecode(_$PoliceRecordEnumMap, json['policeRecord']),
+  policeRecords: (json['policeRecords'] as Map<String, dynamic>).map(
+    (k, e) => MapEntry(k, $enumDecode(_$PoliceRecordEnumMap, e)),
+  ),
   warehouseHolds: (json['warehouseHolds'] as Map<String, dynamic>).map(
     (k, e) => MapEntry(k, Map<String, int>.from(e as Map)),
   ),
@@ -29,7 +31,9 @@ Map<String, dynamic> _$PlayerDataToJson(
   'currentSystemId': instance.currentSystemId,
   'cargoHold': instance.cargoHold,
   'skills': instance.skills.map((k, e) => MapEntry(_$SkillTypeEnumMap[k]!, e)),
-  'policeRecord': _$PoliceRecordEnumMap[instance.policeRecord]!,
+  'policeRecords': instance.policeRecords.map(
+    (k, e) => MapEntry(k, _$PoliceRecordEnumMap[e]!),
+  ),
   'warehouseHolds': instance.warehouseHolds,
   'startingCredits': instance.startingCredits,
 };

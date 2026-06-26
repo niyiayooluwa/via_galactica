@@ -12,7 +12,7 @@ abstract class PlayerData with _$PlayerData {
     required String currentSystemId,
     required Map<String, int> cargoHold,
     required Map<SkillType, int> skills,
-    required PoliceRecord policeRecord,
+    required Map<String, PoliceRecord> policeRecords,
     required Map<String, Map<String, int>> warehouseHolds,
     required int startingCredits,
   }) = _PlayerData;

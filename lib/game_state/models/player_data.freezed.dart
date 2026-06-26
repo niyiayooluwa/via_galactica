@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PlayerData {
 
- int get credits; String get shipId; String get currentSystemId; Map<String, int> get cargoHold; Map<SkillType, int> get skills; PoliceRecord get policeRecord; Map<String, Map<String, int>> get warehouseHolds; int get startingCredits;
+ int get credits; String get shipId; String get currentSystemId; Map<String, int> get cargoHold; Map<SkillType, int> get skills; Map<String, PoliceRecord> get policeRecords; Map<String, Map<String, int>> get warehouseHolds; int get startingCredits;
 /// Create a copy of PlayerData
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $PlayerDataCopyWith<PlayerData> get copyWith => _$PlayerDataCopyWithImpl<PlayerD
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerData&&(identical(other.credits, credits) || other.credits == credits)&&(identical(other.shipId, shipId) || other.shipId == shipId)&&(identical(other.currentSystemId, currentSystemId) || other.currentSystemId == currentSystemId)&&const DeepCollectionEquality().equals(other.cargoHold, cargoHold)&&const DeepCollectionEquality().equals(other.skills, skills)&&(identical(other.policeRecord, policeRecord) || other.policeRecord == policeRecord)&&const DeepCollectionEquality().equals(other.warehouseHolds, warehouseHolds)&&(identical(other.startingCredits, startingCredits) || other.startingCredits == startingCredits));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerData&&(identical(other.credits, credits) || other.credits == credits)&&(identical(other.shipId, shipId) || other.shipId == shipId)&&(identical(other.currentSystemId, currentSystemId) || other.currentSystemId == currentSystemId)&&const DeepCollectionEquality().equals(other.cargoHold, cargoHold)&&const DeepCollectionEquality().equals(other.skills, skills)&&const DeepCollectionEquality().equals(other.policeRecords, policeRecords)&&const DeepCollectionEquality().equals(other.warehouseHolds, warehouseHolds)&&(identical(other.startingCredits, startingCredits) || other.startingCredits == startingCredits));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,credits,shipId,currentSystemId,const DeepCollectionEquality().hash(cargoHold),const DeepCollectionEquality().hash(skills),policeRecord,const DeepCollectionEquality().hash(warehouseHolds),startingCredits);
+int get hashCode => Object.hash(runtimeType,credits,shipId,currentSystemId,const DeepCollectionEquality().hash(cargoHold),const DeepCollectionEquality().hash(skills),const DeepCollectionEquality().hash(policeRecords),const DeepCollectionEquality().hash(warehouseHolds),startingCredits);
 
 @override
 String toString() {
-  return 'PlayerData(credits: $credits, shipId: $shipId, currentSystemId: $currentSystemId, cargoHold: $cargoHold, skills: $skills, policeRecord: $policeRecord, warehouseHolds: $warehouseHolds, startingCredits: $startingCredits)';
+  return 'PlayerData(credits: $credits, shipId: $shipId, currentSystemId: $currentSystemId, cargoHold: $cargoHold, skills: $skills, policeRecords: $policeRecords, warehouseHolds: $warehouseHolds, startingCredits: $startingCredits)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $PlayerDataCopyWith<$Res>  {
   factory $PlayerDataCopyWith(PlayerData value, $Res Function(PlayerData) _then) = _$PlayerDataCopyWithImpl;
 @useResult
 $Res call({
- int credits, String shipId, String currentSystemId, Map<String, int> cargoHold, Map<SkillType, int> skills, PoliceRecord policeRecord, Map<String, Map<String, int>> warehouseHolds, int startingCredits
+ int credits, String shipId, String currentSystemId, Map<String, int> cargoHold, Map<SkillType, int> skills, Map<String, PoliceRecord> policeRecords, Map<String, Map<String, int>> warehouseHolds, int startingCredits
 });
 
 
@@ -65,15 +65,15 @@ class _$PlayerDataCopyWithImpl<$Res>
 
 /// Create a copy of PlayerData
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? credits = null,Object? shipId = null,Object? currentSystemId = null,Object? cargoHold = null,Object? skills = null,Object? policeRecord = null,Object? warehouseHolds = null,Object? startingCredits = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? credits = null,Object? shipId = null,Object? currentSystemId = null,Object? cargoHold = null,Object? skills = null,Object? policeRecords = null,Object? warehouseHolds = null,Object? startingCredits = null,}) {
   return _then(_self.copyWith(
 credits: null == credits ? _self.credits : credits // ignore: cast_nullable_to_non_nullable
 as int,shipId: null == shipId ? _self.shipId : shipId // ignore: cast_nullable_to_non_nullable
 as String,currentSystemId: null == currentSystemId ? _self.currentSystemId : currentSystemId // ignore: cast_nullable_to_non_nullable
 as String,cargoHold: null == cargoHold ? _self.cargoHold : cargoHold // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,skills: null == skills ? _self.skills : skills // ignore: cast_nullable_to_non_nullable
-as Map<SkillType, int>,policeRecord: null == policeRecord ? _self.policeRecord : policeRecord // ignore: cast_nullable_to_non_nullable
-as PoliceRecord,warehouseHolds: null == warehouseHolds ? _self.warehouseHolds : warehouseHolds // ignore: cast_nullable_to_non_nullable
+as Map<SkillType, int>,policeRecords: null == policeRecords ? _self.policeRecords : policeRecords // ignore: cast_nullable_to_non_nullable
+as Map<String, PoliceRecord>,warehouseHolds: null == warehouseHolds ? _self.warehouseHolds : warehouseHolds // ignore: cast_nullable_to_non_nullable
 as Map<String, Map<String, int>>,startingCredits: null == startingCredits ? _self.startingCredits : startingCredits // ignore: cast_nullable_to_non_nullable
 as int,
   ));
@@ -160,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int credits,  String shipId,  String currentSystemId,  Map<String, int> cargoHold,  Map<SkillType, int> skills,  PoliceRecord policeRecord,  Map<String, Map<String, int>> warehouseHolds,  int startingCredits)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int credits,  String shipId,  String currentSystemId,  Map<String, int> cargoHold,  Map<SkillType, int> skills,  Map<String, PoliceRecord> policeRecords,  Map<String, Map<String, int>> warehouseHolds,  int startingCredits)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlayerData() when $default != null:
-return $default(_that.credits,_that.shipId,_that.currentSystemId,_that.cargoHold,_that.skills,_that.policeRecord,_that.warehouseHolds,_that.startingCredits);case _:
+return $default(_that.credits,_that.shipId,_that.currentSystemId,_that.cargoHold,_that.skills,_that.policeRecords,_that.warehouseHolds,_that.startingCredits);case _:
   return orElse();
 
 }
@@ -181,10 +181,10 @@ return $default(_that.credits,_that.shipId,_that.currentSystemId,_that.cargoHold
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int credits,  String shipId,  String currentSystemId,  Map<String, int> cargoHold,  Map<SkillType, int> skills,  PoliceRecord policeRecord,  Map<String, Map<String, int>> warehouseHolds,  int startingCredits)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int credits,  String shipId,  String currentSystemId,  Map<String, int> cargoHold,  Map<SkillType, int> skills,  Map<String, PoliceRecord> policeRecords,  Map<String, Map<String, int>> warehouseHolds,  int startingCredits)  $default,) {final _that = this;
 switch (_that) {
 case _PlayerData():
-return $default(_that.credits,_that.shipId,_that.currentSystemId,_that.cargoHold,_that.skills,_that.policeRecord,_that.warehouseHolds,_that.startingCredits);case _:
+return $default(_that.credits,_that.shipId,_that.currentSystemId,_that.cargoHold,_that.skills,_that.policeRecords,_that.warehouseHolds,_that.startingCredits);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +201,10 @@ return $default(_that.credits,_that.shipId,_that.currentSystemId,_that.cargoHold
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int credits,  String shipId,  String currentSystemId,  Map<String, int> cargoHold,  Map<SkillType, int> skills,  PoliceRecord policeRecord,  Map<String, Map<String, int>> warehouseHolds,  int startingCredits)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int credits,  String shipId,  String currentSystemId,  Map<String, int> cargoHold,  Map<SkillType, int> skills,  Map<String, PoliceRecord> policeRecords,  Map<String, Map<String, int>> warehouseHolds,  int startingCredits)?  $default,) {final _that = this;
 switch (_that) {
 case _PlayerData() when $default != null:
-return $default(_that.credits,_that.shipId,_that.currentSystemId,_that.cargoHold,_that.skills,_that.policeRecord,_that.warehouseHolds,_that.startingCredits);case _:
+return $default(_that.credits,_that.shipId,_that.currentSystemId,_that.cargoHold,_that.skills,_that.policeRecords,_that.warehouseHolds,_that.startingCredits);case _:
   return null;
 
 }
@@ -216,7 +216,7 @@ return $default(_that.credits,_that.shipId,_that.currentSystemId,_that.cargoHold
 @JsonSerializable()
 
 class _PlayerData implements PlayerData {
-  const _PlayerData({required this.credits, required this.shipId, required this.currentSystemId, required final  Map<String, int> cargoHold, required final  Map<SkillType, int> skills, required this.policeRecord, required final  Map<String, Map<String, int>> warehouseHolds, required this.startingCredits}): _cargoHold = cargoHold,_skills = skills,_warehouseHolds = warehouseHolds;
+  const _PlayerData({required this.credits, required this.shipId, required this.currentSystemId, required final  Map<String, int> cargoHold, required final  Map<SkillType, int> skills, required final  Map<String, PoliceRecord> policeRecords, required final  Map<String, Map<String, int>> warehouseHolds, required this.startingCredits}): _cargoHold = cargoHold,_skills = skills,_policeRecords = policeRecords,_warehouseHolds = warehouseHolds;
   factory _PlayerData.fromJson(Map<String, dynamic> json) => _$PlayerDataFromJson(json);
 
 @override final  int credits;
@@ -236,7 +236,13 @@ class _PlayerData implements PlayerData {
   return EqualUnmodifiableMapView(_skills);
 }
 
-@override final  PoliceRecord policeRecord;
+ final  Map<String, PoliceRecord> _policeRecords;
+@override Map<String, PoliceRecord> get policeRecords {
+  if (_policeRecords is EqualUnmodifiableMapView) return _policeRecords;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_policeRecords);
+}
+
  final  Map<String, Map<String, int>> _warehouseHolds;
 @override Map<String, Map<String, int>> get warehouseHolds {
   if (_warehouseHolds is EqualUnmodifiableMapView) return _warehouseHolds;
@@ -259,16 +265,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerData&&(identical(other.credits, credits) || other.credits == credits)&&(identical(other.shipId, shipId) || other.shipId == shipId)&&(identical(other.currentSystemId, currentSystemId) || other.currentSystemId == currentSystemId)&&const DeepCollectionEquality().equals(other._cargoHold, _cargoHold)&&const DeepCollectionEquality().equals(other._skills, _skills)&&(identical(other.policeRecord, policeRecord) || other.policeRecord == policeRecord)&&const DeepCollectionEquality().equals(other._warehouseHolds, _warehouseHolds)&&(identical(other.startingCredits, startingCredits) || other.startingCredits == startingCredits));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerData&&(identical(other.credits, credits) || other.credits == credits)&&(identical(other.shipId, shipId) || other.shipId == shipId)&&(identical(other.currentSystemId, currentSystemId) || other.currentSystemId == currentSystemId)&&const DeepCollectionEquality().equals(other._cargoHold, _cargoHold)&&const DeepCollectionEquality().equals(other._skills, _skills)&&const DeepCollectionEquality().equals(other._policeRecords, _policeRecords)&&const DeepCollectionEquality().equals(other._warehouseHolds, _warehouseHolds)&&(identical(other.startingCredits, startingCredits) || other.startingCredits == startingCredits));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,credits,shipId,currentSystemId,const DeepCollectionEquality().hash(_cargoHold),const DeepCollectionEquality().hash(_skills),policeRecord,const DeepCollectionEquality().hash(_warehouseHolds),startingCredits);
+int get hashCode => Object.hash(runtimeType,credits,shipId,currentSystemId,const DeepCollectionEquality().hash(_cargoHold),const DeepCollectionEquality().hash(_skills),const DeepCollectionEquality().hash(_policeRecords),const DeepCollectionEquality().hash(_warehouseHolds),startingCredits);
 
 @override
 String toString() {
-  return 'PlayerData(credits: $credits, shipId: $shipId, currentSystemId: $currentSystemId, cargoHold: $cargoHold, skills: $skills, policeRecord: $policeRecord, warehouseHolds: $warehouseHolds, startingCredits: $startingCredits)';
+  return 'PlayerData(credits: $credits, shipId: $shipId, currentSystemId: $currentSystemId, cargoHold: $cargoHold, skills: $skills, policeRecords: $policeRecords, warehouseHolds: $warehouseHolds, startingCredits: $startingCredits)';
 }
 
 
@@ -279,7 +285,7 @@ abstract mixin class _$PlayerDataCopyWith<$Res> implements $PlayerDataCopyWith<$
   factory _$PlayerDataCopyWith(_PlayerData value, $Res Function(_PlayerData) _then) = __$PlayerDataCopyWithImpl;
 @override @useResult
 $Res call({
- int credits, String shipId, String currentSystemId, Map<String, int> cargoHold, Map<SkillType, int> skills, PoliceRecord policeRecord, Map<String, Map<String, int>> warehouseHolds, int startingCredits
+ int credits, String shipId, String currentSystemId, Map<String, int> cargoHold, Map<SkillType, int> skills, Map<String, PoliceRecord> policeRecords, Map<String, Map<String, int>> warehouseHolds, int startingCredits
 });
 
 
@@ -296,15 +302,15 @@ class __$PlayerDataCopyWithImpl<$Res>
 
 /// Create a copy of PlayerData
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? credits = null,Object? shipId = null,Object? currentSystemId = null,Object? cargoHold = null,Object? skills = null,Object? policeRecord = null,Object? warehouseHolds = null,Object? startingCredits = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? credits = null,Object? shipId = null,Object? currentSystemId = null,Object? cargoHold = null,Object? skills = null,Object? policeRecords = null,Object? warehouseHolds = null,Object? startingCredits = null,}) {
   return _then(_PlayerData(
 credits: null == credits ? _self.credits : credits // ignore: cast_nullable_to_non_nullable
 as int,shipId: null == shipId ? _self.shipId : shipId // ignore: cast_nullable_to_non_nullable
 as String,currentSystemId: null == currentSystemId ? _self.currentSystemId : currentSystemId // ignore: cast_nullable_to_non_nullable
 as String,cargoHold: null == cargoHold ? _self._cargoHold : cargoHold // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,skills: null == skills ? _self._skills : skills // ignore: cast_nullable_to_non_nullable
-as Map<SkillType, int>,policeRecord: null == policeRecord ? _self.policeRecord : policeRecord // ignore: cast_nullable_to_non_nullable
-as PoliceRecord,warehouseHolds: null == warehouseHolds ? _self._warehouseHolds : warehouseHolds // ignore: cast_nullable_to_non_nullable
+as Map<SkillType, int>,policeRecords: null == policeRecords ? _self._policeRecords : policeRecords // ignore: cast_nullable_to_non_nullable
+as Map<String, PoliceRecord>,warehouseHolds: null == warehouseHolds ? _self._warehouseHolds : warehouseHolds // ignore: cast_nullable_to_non_nullable
 as Map<String, Map<String, int>>,startingCredits: null == startingCredits ? _self.startingCredits : startingCredits // ignore: cast_nullable_to_non_nullable
 as int,
   ));
