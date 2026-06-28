@@ -29,6 +29,8 @@ mixin _$GameState {
   Difficulty get difficulty => throw _privateConstructorUsedError;
   int get gameSeed => throw _privateConstructorUsedError;
   List<GameMessage> get messages => throw _privateConstructorUsedError;
+  FinanceData get finance => throw _privateConstructorUsedError;
+  List<CrewMember> get crew => throw _privateConstructorUsedError;
 
   /// Serializes this GameState to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -54,10 +56,13 @@ abstract class $GameStateCopyWith<$Res> {
     Difficulty difficulty,
     int gameSeed,
     List<GameMessage> messages,
+    FinanceData finance,
+    List<CrewMember> crew,
   });
 
   $PlayerDataCopyWith<$Res> get player;
   $ShipDataCopyWith<$Res> get ship;
+  $FinanceDataCopyWith<$Res> get finance;
 }
 
 /// @nodoc
@@ -83,6 +88,8 @@ class _$GameStateCopyWithImpl<$Res, $Val extends GameState>
     Object? difficulty = null,
     Object? gameSeed = null,
     Object? messages = null,
+    Object? finance = null,
+    Object? crew = null,
   }) {
     return _then(
       _value.copyWith(
@@ -126,6 +133,16 @@ class _$GameStateCopyWithImpl<$Res, $Val extends GameState>
                     ? _value.messages
                     : messages // ignore: cast_nullable_to_non_nullable
                         as List<GameMessage>,
+            finance:
+                null == finance
+                    ? _value.finance
+                    : finance // ignore: cast_nullable_to_non_nullable
+                        as FinanceData,
+            crew:
+                null == crew
+                    ? _value.crew
+                    : crew // ignore: cast_nullable_to_non_nullable
+                        as List<CrewMember>,
           )
           as $Val,
     );
@@ -150,6 +167,16 @@ class _$GameStateCopyWithImpl<$Res, $Val extends GameState>
       return _then(_value.copyWith(ship: value) as $Val);
     });
   }
+
+  /// Create a copy of GameState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $FinanceDataCopyWith<$Res> get finance {
+    return $FinanceDataCopyWith<$Res>(_value.finance, (value) {
+      return _then(_value.copyWith(finance: value) as $Val);
+    });
+  }
 }
 
 /// @nodoc
@@ -170,12 +197,16 @@ abstract class _$$GameStateImplCopyWith<$Res>
     Difficulty difficulty,
     int gameSeed,
     List<GameMessage> messages,
+    FinanceData finance,
+    List<CrewMember> crew,
   });
 
   @override
   $PlayerDataCopyWith<$Res> get player;
   @override
   $ShipDataCopyWith<$Res> get ship;
+  @override
+  $FinanceDataCopyWith<$Res> get finance;
 }
 
 /// @nodoc
@@ -200,6 +231,8 @@ class __$$GameStateImplCopyWithImpl<$Res>
     Object? difficulty = null,
     Object? gameSeed = null,
     Object? messages = null,
+    Object? finance = null,
+    Object? crew = null,
   }) {
     return _then(
       _$GameStateImpl(
@@ -243,6 +276,16 @@ class __$$GameStateImplCopyWithImpl<$Res>
                 ? _value._messages
                 : messages // ignore: cast_nullable_to_non_nullable
                     as List<GameMessage>,
+        finance:
+            null == finance
+                ? _value.finance
+                : finance // ignore: cast_nullable_to_non_nullable
+                    as FinanceData,
+        crew:
+            null == crew
+                ? _value._crew
+                : crew // ignore: cast_nullable_to_non_nullable
+                    as List<CrewMember>,
       ),
     );
   }
@@ -260,9 +303,12 @@ class _$GameStateImpl implements _GameState {
     required this.difficulty,
     required this.gameSeed,
     required final List<GameMessage> messages,
+    required this.finance,
+    required final List<CrewMember> crew,
   }) : _systems = systems,
        _alliances = alliances,
-       _messages = messages;
+       _messages = messages,
+       _crew = crew;
 
   factory _$GameStateImpl.fromJson(Map<String, dynamic> json) =>
       _$$GameStateImplFromJson(json);
@@ -302,8 +348,18 @@ class _$GameStateImpl implements _GameState {
   }
 
   @override
+  final FinanceData finance;
+  final List<CrewMember> _crew;
+  @override
+  List<CrewMember> get crew {
+    if (_crew is EqualUnmodifiableListView) return _crew;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_crew);
+  }
+
+  @override
   String toString() {
-    return 'GameState(player: $player, ship: $ship, worldTime: $worldTime, systems: $systems, alliances: $alliances, difficulty: $difficulty, gameSeed: $gameSeed, messages: $messages)';
+    return 'GameState(player: $player, ship: $ship, worldTime: $worldTime, systems: $systems, alliances: $alliances, difficulty: $difficulty, gameSeed: $gameSeed, messages: $messages, finance: $finance, crew: $crew)';
   }
 
   @override
@@ -324,7 +380,9 @@ class _$GameStateImpl implements _GameState {
                 other.difficulty == difficulty) &&
             (identical(other.gameSeed, gameSeed) ||
                 other.gameSeed == gameSeed) &&
-            const DeepCollectionEquality().equals(other._messages, _messages));
+            const DeepCollectionEquality().equals(other._messages, _messages) &&
+            (identical(other.finance, finance) || other.finance == finance) &&
+            const DeepCollectionEquality().equals(other._crew, _crew));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -339,6 +397,8 @@ class _$GameStateImpl implements _GameState {
     difficulty,
     gameSeed,
     const DeepCollectionEquality().hash(_messages),
+    finance,
+    const DeepCollectionEquality().hash(_crew),
   );
 
   /// Create a copy of GameState
@@ -365,6 +425,8 @@ abstract class _GameState implements GameState {
     required final Difficulty difficulty,
     required final int gameSeed,
     required final List<GameMessage> messages,
+    required final FinanceData finance,
+    required final List<CrewMember> crew,
   }) = _$GameStateImpl;
 
   factory _GameState.fromJson(Map<String, dynamic> json) =
@@ -386,6 +448,10 @@ abstract class _GameState implements GameState {
   int get gameSeed;
   @override
   List<GameMessage> get messages;
+  @override
+  FinanceData get finance;
+  @override
+  List<CrewMember> get crew;
 
   /// Create a copy of GameState
   /// with the given fields replaced by the non-null parameter values.

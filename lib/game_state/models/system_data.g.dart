@@ -28,6 +28,16 @@ _$SystemDataImpl _$$SystemDataImplFromJson(
       (json['neighbourIds'] as List<dynamic>).map((e) => e as String).toList(),
   allianceId: json['allianceId'] as String?,
   lastVisited: (json['lastVisited'] as num?)?.toInt(),
+  starGate:
+      json['starGate'] == null
+          ? null
+          : StarGateData.fromJson(json['starGate'] as Map<String, dynamic>),
+  offersTraining: json['offersTraining'] as bool? ?? false,
+  availableCrew:
+      (json['availableCrew'] as List<dynamic>?)
+          ?.map((e) => CrewMember.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$$SystemDataImplToJson(_$SystemDataImpl instance) =>
@@ -46,6 +56,9 @@ Map<String, dynamic> _$$SystemDataImplToJson(_$SystemDataImpl instance) =>
       'neighbourIds': instance.neighbourIds,
       'allianceId': instance.allianceId,
       'lastVisited': instance.lastVisited,
+      'starGate': instance.starGate,
+      'offersTraining': instance.offersTraining,
+      'availableCrew': instance.availableCrew,
     };
 
 const _$GovernmentEnumMap = {

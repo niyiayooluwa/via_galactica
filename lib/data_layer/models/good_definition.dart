@@ -1,5 +1,6 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../game_state/models/enums.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 
 part 'good_definition.freezed.dart';
 part 'good_definition.g.dart';

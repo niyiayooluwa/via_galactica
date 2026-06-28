@@ -5,6 +5,8 @@ import 'ship_data.dart';
 import 'system_data.dart';
 import 'alliance_data.dart';
 import 'enums.dart';
+import 'crew_member.dart';
+import 'finance_data.dart';
 
 part 'game_state.freezed.dart';
 part 'game_state.g.dart';
@@ -20,6 +22,8 @@ abstract class GameState with _$GameState {
     required Difficulty difficulty,
     required int gameSeed,
     required List<GameMessage> messages,
+    required FinanceData finance,
+    required List<CrewMember> crew,
   }) = _GameState;
 
   factory GameState.fromJson(Map<String, dynamic> json) =>

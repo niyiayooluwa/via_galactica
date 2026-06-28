@@ -23,6 +23,11 @@ _$GameStateImpl _$$GameStateImplFromJson(Map<String, dynamic> json) =>
           (json['messages'] as List<dynamic>)
               .map((e) => GameMessage.fromJson(e as Map<String, dynamic>))
               .toList(),
+      finance: FinanceData.fromJson(json['finance'] as Map<String, dynamic>),
+      crew:
+          (json['crew'] as List<dynamic>)
+              .map((e) => CrewMember.fromJson(e as Map<String, dynamic>))
+              .toList(),
     );
 
 Map<String, dynamic> _$$GameStateImplToJson(_$GameStateImpl instance) =>
@@ -35,6 +40,8 @@ Map<String, dynamic> _$$GameStateImplToJson(_$GameStateImpl instance) =>
       'difficulty': _$DifficultyEnumMap[instance.difficulty]!,
       'gameSeed': instance.gameSeed,
       'messages': instance.messages,
+      'finance': instance.finance,
+      'crew': instance.crew,
     };
 
 const _$DifficultyEnumMap = {

@@ -35,6 +35,9 @@ mixin _$SystemData {
   List<String> get neighbourIds => throw _privateConstructorUsedError;
   String? get allianceId => throw _privateConstructorUsedError;
   int? get lastVisited => throw _privateConstructorUsedError;
+  StarGateData? get starGate => throw _privateConstructorUsedError;
+  bool get offersTraining => throw _privateConstructorUsedError;
+  List<CrewMember> get availableCrew => throw _privateConstructorUsedError;
 
   /// Serializes this SystemData to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -68,7 +71,12 @@ abstract class $SystemDataCopyWith<$Res> {
     List<String> neighbourIds,
     String? allianceId,
     int? lastVisited,
+    StarGateData? starGate,
+    bool offersTraining,
+    List<CrewMember> availableCrew,
   });
+
+  $StarGateDataCopyWith<$Res>? get starGate;
 }
 
 /// @nodoc
@@ -100,6 +108,9 @@ class _$SystemDataCopyWithImpl<$Res, $Val extends SystemData>
     Object? neighbourIds = null,
     Object? allianceId = freezed,
     Object? lastVisited = freezed,
+    Object? starGate = freezed,
+    Object? offersTraining = null,
+    Object? availableCrew = null,
   }) {
     return _then(
       _value.copyWith(
@@ -173,9 +184,38 @@ class _$SystemDataCopyWithImpl<$Res, $Val extends SystemData>
                     ? _value.lastVisited
                     : lastVisited // ignore: cast_nullable_to_non_nullable
                         as int?,
+            starGate:
+                freezed == starGate
+                    ? _value.starGate
+                    : starGate // ignore: cast_nullable_to_non_nullable
+                        as StarGateData?,
+            offersTraining:
+                null == offersTraining
+                    ? _value.offersTraining
+                    : offersTraining // ignore: cast_nullable_to_non_nullable
+                        as bool,
+            availableCrew:
+                null == availableCrew
+                    ? _value.availableCrew
+                    : availableCrew // ignore: cast_nullable_to_non_nullable
+                        as List<CrewMember>,
           )
           as $Val,
     );
+  }
+
+  /// Create a copy of SystemData
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $StarGateDataCopyWith<$Res>? get starGate {
+    if (_value.starGate == null) {
+      return null;
+    }
+
+    return $StarGateDataCopyWith<$Res>(_value.starGate!, (value) {
+      return _then(_value.copyWith(starGate: value) as $Val);
+    });
   }
 }
 
@@ -203,7 +243,13 @@ abstract class _$$SystemDataImplCopyWith<$Res>
     List<String> neighbourIds,
     String? allianceId,
     int? lastVisited,
+    StarGateData? starGate,
+    bool offersTraining,
+    List<CrewMember> availableCrew,
   });
+
+  @override
+  $StarGateDataCopyWith<$Res>? get starGate;
 }
 
 /// @nodoc
@@ -234,6 +280,9 @@ class __$$SystemDataImplCopyWithImpl<$Res>
     Object? neighbourIds = null,
     Object? allianceId = freezed,
     Object? lastVisited = freezed,
+    Object? starGate = freezed,
+    Object? offersTraining = null,
+    Object? availableCrew = null,
   }) {
     return _then(
       _$SystemDataImpl(
@@ -307,6 +356,21 @@ class __$$SystemDataImplCopyWithImpl<$Res>
                 ? _value.lastVisited
                 : lastVisited // ignore: cast_nullable_to_non_nullable
                     as int?,
+        starGate:
+            freezed == starGate
+                ? _value.starGate
+                : starGate // ignore: cast_nullable_to_non_nullable
+                    as StarGateData?,
+        offersTraining:
+            null == offersTraining
+                ? _value.offersTraining
+                : offersTraining // ignore: cast_nullable_to_non_nullable
+                    as bool,
+        availableCrew:
+            null == availableCrew
+                ? _value._availableCrew
+                : availableCrew // ignore: cast_nullable_to_non_nullable
+                    as List<CrewMember>,
       ),
     );
   }
@@ -330,9 +394,13 @@ class _$SystemDataImpl implements _SystemData {
     required final List<String> neighbourIds,
     this.allianceId,
     this.lastVisited,
+    this.starGate,
+    this.offersTraining = false,
+    final List<CrewMember> availableCrew = const [],
   }) : _demandMap = demandMap,
        _supplyMap = supplyMap,
-       _neighbourIds = neighbourIds;
+       _neighbourIds = neighbourIds,
+       _availableCrew = availableCrew;
 
   factory _$SystemDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$SystemDataImplFromJson(json);
@@ -383,10 +451,23 @@ class _$SystemDataImpl implements _SystemData {
   final String? allianceId;
   @override
   final int? lastVisited;
+  @override
+  final StarGateData? starGate;
+  @override
+  @JsonKey()
+  final bool offersTraining;
+  final List<CrewMember> _availableCrew;
+  @override
+  @JsonKey()
+  List<CrewMember> get availableCrew {
+    if (_availableCrew is EqualUnmodifiableListView) return _availableCrew;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_availableCrew);
+  }
 
   @override
   String toString() {
-    return 'SystemData(id: $id, name: $name, x: $x, y: $y, wealth: $wealth, security: $security, government: $government, status: $status, stormFrequency: $stormFrequency, demandMap: $demandMap, supplyMap: $supplyMap, neighbourIds: $neighbourIds, allianceId: $allianceId, lastVisited: $lastVisited)';
+    return 'SystemData(id: $id, name: $name, x: $x, y: $y, wealth: $wealth, security: $security, government: $government, status: $status, stormFrequency: $stormFrequency, demandMap: $demandMap, supplyMap: $supplyMap, neighbourIds: $neighbourIds, allianceId: $allianceId, lastVisited: $lastVisited, starGate: $starGate, offersTraining: $offersTraining, availableCrew: $availableCrew)';
   }
 
   @override
@@ -421,7 +502,15 @@ class _$SystemDataImpl implements _SystemData {
             (identical(other.allianceId, allianceId) ||
                 other.allianceId == allianceId) &&
             (identical(other.lastVisited, lastVisited) ||
-                other.lastVisited == lastVisited));
+                other.lastVisited == lastVisited) &&
+            (identical(other.starGate, starGate) ||
+                other.starGate == starGate) &&
+            (identical(other.offersTraining, offersTraining) ||
+                other.offersTraining == offersTraining) &&
+            const DeepCollectionEquality().equals(
+              other._availableCrew,
+              _availableCrew,
+            ));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -442,6 +531,9 @@ class _$SystemDataImpl implements _SystemData {
     const DeepCollectionEquality().hash(_neighbourIds),
     allianceId,
     lastVisited,
+    starGate,
+    offersTraining,
+    const DeepCollectionEquality().hash(_availableCrew),
   );
 
   /// Create a copy of SystemData
@@ -474,6 +566,9 @@ abstract class _SystemData implements SystemData {
     required final List<String> neighbourIds,
     final String? allianceId,
     final int? lastVisited,
+    final StarGateData? starGate,
+    final bool offersTraining,
+    final List<CrewMember> availableCrew,
   }) = _$SystemDataImpl;
 
   factory _SystemData.fromJson(Map<String, dynamic> json) =
@@ -507,6 +602,12 @@ abstract class _SystemData implements SystemData {
   String? get allianceId;
   @override
   int? get lastVisited;
+  @override
+  StarGateData? get starGate;
+  @override
+  bool get offersTraining;
+  @override
+  List<CrewMember> get availableCrew;
 
   /// Create a copy of SystemData
   /// with the given fields replaced by the non-null parameter values.
